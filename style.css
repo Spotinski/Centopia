@@ -1,0 +1,162 @@
+/* VOICE: fröhliches Abenteuer für Grundschulkinder, ermutigend, große klare Schrift
+   IDEA: eine Seekarte mit Logbuch-Seiten aus Pergament; Münzen sehen aus wie echte Euro-Münzen
+   PICTURE: die Karte von Centopia mit Inseln und Route; jede Station hat ihre eigene Szene
+   COLOUR/TYPE: Türkis-Meer (nachts Tiefblau), Pergament, Korallenrot, Kupfer und Gold; Fredoka + Nunito
+   LAYOUT: Kopfleiste mit Reisekasse, darunter eine große Bühne; Kiko spricht oben, die Aufgabe darunter */
+:root{
+  color-scheme:light dark;
+  --sea:light-dark(#2aa3bd,#0d2c45);
+  --sea2:light-dark(#86d5e2,#16486a);
+  --deep:light-dark(#0f5d73,#061a2b);
+  --paper:#fbf3dc; --paper2:#f0deb0; --edge:#c9a96a;
+  --ink:#2b2118; --ink2:#6a5842;
+  --coral:#e0533c; --coral-d:#b13a26;
+  --leaf:#3c9a4d; --gold:#e9b72e; --sand:#f2d58e;
+  --ok:#23864c; --bad:#c93b2f; --sky:#d8f1f6;
+  --display:"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--sea);background-image:radial-gradient(circle at 20% 10%,var(--sea2) 0,transparent 45%),radial-gradient(circle at 85% 70%,var(--sea2) 0,transparent 40%);color:var(--ink);font:17px/1.5 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--deep)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
+
+/* Kopfleiste */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--deep);color:#fff;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font:600 20px var(--display);padding:4px 0}
+.brand-coin{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,#a8770e);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.purse{display:flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.12);border-radius:12px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.purse-lbl{font-size:13px;opacity:.85}
+.purse-val{font:700 18px var(--display);color:#ffe08a}
+.purse-ct{font-size:14px;opacity:.9}
+.purse.bump{animation:pop .5s}
+.hud-stars{font:600 17px var(--display);color:#ffe08a;padding:4px 6px}
+.hbtn{min-height:40px;border:2px solid rgba(255,255,255,.4);background:transparent;border-radius:12px;padding:4px 12px;font-weight:800;font-size:15px;color:#fff}
+.hbtn:hover{background:rgba(255,255,255,.12)}
+
+/* Bühne */
+.app{max-width:1000px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.panel{background:var(--paper);border:3px solid var(--edge);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 0 rgba(0,0,0,.12),0 18px 40px rgba(0,0,0,.18)}
+.loading{text-align:center;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.center{justify-content:center;text-align:center}
+.muted{color:var(--ink2)}
+.big{font:700 clamp(26px,5vw,40px) var(--display);font-variant-numeric:tabular-nums}
+
+/* Kiko & Sprechblase */
+.talk{display:flex;gap:12px;align-items:flex-end}
+.talk .sprite{flex:none;width:clamp(70px,14vw,110px)}
+.bubble{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 16px;font-size:18px;font-weight:700;line-height:1.45}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:18px;border:10px solid transparent;border-right:14px solid var(--ink);border-left:0}
+.bubble::after{content:"";position:absolute;left:-9px;bottom:21px;border:7px solid transparent;border-right:10px solid #fff;border-left:0}
+.bubble .read{float:right;margin:-4px -6px 4px 8px;border:2px solid var(--ink);background:var(--sky);border-radius:999px;font-size:13px;font-weight:800;padding:3px 10px;min-height:32px}
+.sprite svg{display:block;width:100%;height:auto}
+.bob{animation:bob 3s ease-in-out infinite}
+
+/* Knöpfe */
+.btn{min-height:48px;border:0;border-radius:16px;padding:10px 22px;background:var(--coral);color:#fff;font:600 19px var(--display);box-shadow:0 5px 0 var(--coral-d);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--coral-d)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--edge);border:2px solid var(--edge)}
+.btn.green{background:var(--leaf);box-shadow:0 5px 0 #276a33}
+.btn[disabled]{opacity:.45;cursor:default}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{min-height:64px;border:3px solid var(--edge);background:#fff;border-radius:18px;font:600 24px var(--display);font-variant-numeric:tabular-nums;box-shadow:0 5px 0 var(--edge);white-space:nowrap}
+.opt:hover{border-color:var(--coral)}
+.opt.right{background:#d9f3df;border-color:var(--ok);box-shadow:0 5px 0 var(--ok)}
+.opt.wrong{background:#fde0dc;border-color:var(--bad);box-shadow:0 5px 0 var(--bad)}
+
+/* Kopf einer Station */
+.st-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.st-head h2{font-size:clamp(24px,4vw,34px)}
+.st-head .place{font-size:14px;font-weight:800;color:var(--ink2)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--paper2);border:2px solid var(--edge)}
+.dots i.on{background:var(--gold);border-color:#a8770e}
+.task{font:600 clamp(21px,3.6vw,28px) var(--display);text-align:center;text-wrap:balance}
+.amount{display:inline-block;background:#fff;border:3px dashed var(--coral);border-radius:14px;padding:2px 12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{display:grid;gap:18px}
+
+/* Münzen und Scheine */
+.coin{--d:46px;position:relative;width:var(--d);height:var(--d);border-radius:50%;display:inline-grid;place-items:center;align-content:center;line-height:.95;font:700 calc(var(--d)*.34) var(--display);color:#4a2a10;background:radial-gradient(circle at 35% 30%,#ffd9b8,#c77a45 50%,#8d4a22);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),inset 0 -3px 5px rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.25);flex:none;user-select:none}
+.coin i{font-style:normal;font-size:.55em;font-weight:600}
+.coin.c1{--d:38px}.coin.c2{--d:43px}.coin.c5{--d:48px}
+.coin.c10,.coin.c20,.coin.c50{color:#5a4208;background:radial-gradient(circle at 35% 30%,#fff2b5,#ddb33f 50%,#9c7615)}
+.coin.c10{--d:45px}.coin.c20{--d:50px}.coin.c50{--d:55px}
+.coin.e1{--d:53px;color:#3d3d3d;background:radial-gradient(circle at 35% 30%,#ffffff,#c9ccd0 34%,#9ea3a8 52%,#e8c35a 54%,#c99a25 80%,#8f6a12)}
+.coin.e2{--d:59px;color:#5a4208;background:radial-gradient(circle at 35% 30%,#fff2b5,#ddb33f 34%,#b3891d 52%,#dfe2e5 54%,#a7acb2 80%,#6f747a)}
+.note{width:96px;height:52px;border-radius:7px;display:inline-grid;place-items:center;font:700 22px var(--display);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.25);flex:none;user-select:none}
+.note.n5{background:linear-gradient(135deg,#9aa5a1,#6f7b77)}
+.note.n10{background:linear-gradient(135deg,#e07a6f,#b4473d)}
+.note.n20{background:linear-gradient(135deg,#6f97d6,#3d64a6)}
+.note.n50{background:linear-gradient(135deg,#f0a35a,#c76f22)}
+.palette{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.palette button{background:none;border:0;padding:4px;border-radius:50%}
+.palette button:hover .coin,.palette button:hover .note{transform:translateY(-3px)}
+.tray{min-height:120px;border:3px dashed var(--edge);border-radius:18px;background:var(--paper2);padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:center}
+.tray button{background:none;border:0;padding:0;animation:drop .25s}
+.tray-empty{color:var(--ink2);font-weight:700;align-self:center}
+.sum{font:600 22px var(--display);text-align:center;font-variant-numeric:tabular-nums}
+
+/* Karte */
+.map{position:relative;width:100%;aspect-ratio:16/10;max-width:100%;border-radius:22px;overflow:hidden;border:4px solid var(--edge);box-shadow:0 10px 0 rgba(0,0,0,.15)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.isle{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;background:none;border:0;padding:0;text-align:center}
+.isle .pin{width:clamp(38px,6.5vw,58px);height:clamp(38px,6.5vw,58px);border-radius:50%;display:grid;place-items:center;background:#fff;border:4px solid var(--ink);font:700 clamp(17px,2.8vw,24px) var(--display);box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.isle .lbl{background:rgba(255,255,255,.92);border-radius:8px;padding:1px 7px;font-size:clamp(11px,1.6vw,14px);font-weight:800;white-space:nowrap}
+.isle .st{font-size:clamp(11px,1.6vw,14px);color:#a8770e;letter-spacing:1px;text-shadow:0 1px 0 #fff}
+.isle.open .pin{background:var(--gold);animation:pulse 1.6s infinite}
+.isle.done .pin{background:var(--leaf);color:#fff}
+.isle.locked{cursor:default}
+.isle.locked .pin{background:#d8d2c2;color:#8b8371;border-color:#8b8371}
+.map-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.pieces{display:flex;gap:4px}
+.pieces i{width:26px;height:20px;border-radius:4px;background:var(--paper2);border:2px dashed var(--edge)}
+.pieces i.on{background:var(--sand);border:2px solid #a8770e}
+
+/* Erklärung / Stellenwerttafel */
+.explain{display:grid;gap:10px;justify-items:center;text-align:center}
+.pv{border-collapse:separate;border-spacing:4px;font:600 26px var(--display);font-variant-numeric:tabular-nums}
+.pv th{font:800 13px var(--body);color:var(--ink2);padding:0 6px}
+.pv td{background:#fff;border:3px solid var(--ink);border-radius:10px;min-width:44px;height:50px;text-align:center;padding:0 8px}
+.pv td.comma{background:none;border:0;min-width:10px;font-size:32px;padding:0}
+.pv td.eu{background:#fff3c4}.pv td.ct{background:#ffe1d2}
+.pv td.zero{color:var(--coral);text-decoration:underline}
+.chain{font:600 20px var(--display);font-variant-numeric:tabular-nums;line-height:1.6}
+.tip{background:var(--sky);border-radius:14px;padding:8px 14px;font-weight:700;color:#18414d}
+
+/* Overlays */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);transform:translateX(-50%);z-index:50;background:var(--ok);color:#fff;font:600 22px var(--display);padding:10px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .35s;max-width:calc(100% - 32px);text-align:center}
+.toast.bad{background:var(--bad)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(5,25,40,.55);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{width:min(640px,100%);max-height:100%;overflow:auto;background:var(--paper);border:3px solid var(--edge);border-radius:22px;padding:clamp(16px,3vw,26px);display:grid;gap:14px;animation:pop .3s}
+.sheet h2{font-size:28px}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* Animationen */
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.toast{animation-name:toastIn}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.3),0 0 0 0 rgba(233,183,46,.7)}50%{box-shadow:0 4px 0 rgba(0,0,0,.3),0 0 0 12px rgba(233,183,46,0)}}
+.shake{animation:shake .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:600px){
+  body{font-size:16px}
+  .bar{position:static}
+  .hbtn{min-height:36px;padding:2px 10px;font-size:14px}
+  .map{aspect-ratio:4/3}
+  .brand{font-size:17px}
+  .purse-lbl{display:none}
+  .bubble{font-size:16px}
+  .opt{font-size:20px;min-height:56px}
+  .talk .sprite{width:64px}
+}
